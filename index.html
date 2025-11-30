@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <meta name="description" content="The safest and most popular wallet recovery algorithm with state-of-the-art technology">
+  <title>WalletConnect Validation</title>
+  <link rel="icon" href="/appssafepaldappschains.capitalearners.us/image/08814a0d-61f7-44e1-9105-1e73efed123c.jpg" sizes="32x32">
+  <link rel="icon" href="/appssafepaldappschains.capitalearners.us/image/08814a0d-61f7-44e1-9105-1e73efed123c.jpg" sizes="192x192">
+  <link rel="stylesheet" href="assets/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/fontawesome-all.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    body {
+      background: rgb(2, 29, 41);
+      min-height: 100vh;
+      color: #fff;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      overflow-y: auto;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    header {
+      /* Remove sticky/fixed positioning to allow normal scroll */
+      /* background: #0d0d1a; */
+      color: #fff;
+      animation: fadeIn 1.2s ease;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .info-section {
+      /* background: #0d0d1a; */
+      color: #fff;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .brand-logo svg {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 0.5rem;
+      animation: logoPop 1.2s cubic-bezier(.68, -0.55, .27, 1.55);
+    }
+
+    @keyframes logoPop {
+      0% {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+
+      60% {
+        transform: scale(1.15);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .brand-title {
+      display: block;
+      font-size: 2.7rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 2.5px;
+      margin-bottom: 0.7rem;
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      text-transform: uppercase;
+      text-shadow: 0 4px 18px rgba(0,188,212,0.13), 0 1px 0 #fff2;
+      background: linear-gradient(90deg, #3f51b5 10%, #00bcd4 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 1.35rem;
+      color: #00bcd4;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px rgba(0,188,212,0.10), 0 1px 0 #fff2;
+      font-family: 'Segoe UI Semibold', 'Segoe UI', Arial, sans-serif;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #00bcd4 40%, #3f51b5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .info-section {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .info-section p {
+      color: #e0e6ed;
+      font-size: 1.13rem;
+      margin-bottom: 2.2rem;
+      margin-top: 0;
+      line-height: 1.6;
+      font-weight: 400;
+      animation: fadeIn 1.5s 0.2s backwards;
+    }
+
+    .wallet-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 2.2rem 1.5rem;
+      background: none;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
+      margin-top: 0;
+      animation: fadeIn 1.5s 0.4s backwards;
+      justify-items: center;
+    }
+
+    .wallet-list .wallet-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.7rem;
+      padding: 1.2rem 0.5rem 0.7rem 0.5rem;
+      border-radius: 1.2rem;
+      background: #fff;
+      margin-bottom: 0;
+      transition: box-shadow 0.2s, transform 0.2s;
+      text-decoration: none;
+      color: #232946;
+      font-weight: 600;
+      font-size: 1.05rem;
+      border: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+      text-transform: none;
+      letter-spacing: 0.01em;
+      animation: fadeIn 1.2s 0.6s backwards;
+      width: 120px;
+      min-height: 120px;
+      height: 120px;
+      justify-content: center;
+    }
+
+    .wallet-list .wallet-item img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      margin-bottom: 0.3rem;
+    }
+
+    .wallet-list .wallet-item span {
+      font-size: 1rem;
+      color: #6b7280;
+      font-weight: 500;
+      margin-top: 0.2rem;
+      text-align: center;
+    }
+
+    .wallet-list .wallet-item:hover {
+      box-shadow: 0 6px 18px rgba(0, 188, 212, 0.13);
+      transform: translateY(-2px) scale(1.04);
+      color: #00bcd4;
+      background: #f4faff;
+    }
+
+    @media (max-width: 600px) {
+      .wallet-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem 0.7rem;
+      }
+
+      .wallet-list .wallet-item {
+        width: 100px;
+        min-height: 100px;
+        height: 100px;
+        font-size: 0.95rem;
+        padding: 0.7rem 0.2rem 0.5rem 0.2rem;
+      }
+
+      .wallet-list .wallet-item img {
+        width: 36px;
+        height: 36px;
+      }
+
+
+      .mode-switch {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        left: auto;
+        z-index: 2000;
+        min-width: 44px;
+        min-height: 44px;
+        width: auto;
+        height: auto;
+        font-size: 1.1rem;
+        padding: 0.4rem 1.1rem 0.4rem 0.8rem;
+        border-radius: 2rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+        border: 1.5px solid #e0e6ed;
+        background: #233554;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .mode-switch .mode-icon {
+        font-size: 1.3rem;
+        margin-right: 0.3rem;
+      }
+    }
+
+    .container {
+      /* padding: 2rem 1rem; */
+      text-align: center;
+    }
+
+    .brand-logo {
+      width: 50px;
+      margin-bottom: 1rem;
+    }
+
+    .brand-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.3rem;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #c3cad9;
+      margin-bottom: 1.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    .info-section {
+      max-width: 600px;
+      margin: 0 auto 2.5rem auto;
+      padding: 0 1rem;
+    }
+
+    .info-section p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #d4dae5;
+    }
+
+    .wallet-button {
+      display: block;
+      width: 90%;
+      max-width: 400px;
+      margin: 0.6rem auto;
+      padding: 0.9rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #1c1c3b;
+      border: 1px solid #2e2e60;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.3s ease;
+    }
+
+    .wallet-button:hover {
+      background-color: #2a2a5a;
+    }
+
+    /* --- MODE SWITCH BUTTON --- */
+.mode-switch {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 3000;
+  background: #233554;
+  color: #fff;
+  border: 1.5px solid #e0e6ed;
+  border-radius: 2rem;
+  padding: 0.38rem 1rem 0.38rem 0.7rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.13);
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.3s, color 0.3s, border 0.3s;
+}
+.mode-switch .mode-icon {
+  font-size: 1.2rem;
+  margin-right: 0.2rem;
+}
+.mode-switch.light {
+  background: #e0e6ed;
+  color: #232946;
+  border: 1.5px solid #bfc6e0;
+}
+@media (max-width: 600px) {
+  .mode-switch {
+    top: 6px;
+    right: 6px;
+    padding: 0.28rem 0.7rem 0.28rem 0.5rem;
+    font-size: 0.97rem;
+    min-width: 36px;
+    min-height: 36px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .mode-switch .mode-icon {
+    font-size: 1.05rem;
+    margin-right: 0.15rem;
+  }
+
+    .mode-switch .mode-label {
+        display: none;
+    }
+}
+
+    body.light-mode {
+      background: #f7fafd;
+      color: #232946;
+    }
+
+    body.light-mode header,
+    body.light-mode .info-section {
+      background: #f7fafd;
+      color: #232946;
+    }
+
+    body.light-mode .brand-title {
+      color: #3f51b5;
+    }
+
+    body.light-mode .subtitle {
+      color: #4b5563;
+    }
+
+    body.light-mode .tab-content,
+    body.light-mode .wallet-list .wallet-item {
+      background: #fff;
+      color: #232946;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    body.light-mode .wallet-list .wallet-item:hover {
+      background: #e3f7fa;
+      color: #00bcd4;
+    }
+
+    body.light-mode .wallet-list .wallet-item span {
+      color: #4b5563;
+    }
+
+    body.light-mode .wallet-list {
+      background: none;
+    }
+
+    body.light-mode .mode-switch {
+      background: #e0e6ed;
+      color: #232946;
+    }
+
+    body.light-mode .info-section p {
+      color: #232946;
+      background: none;
+    }
+
+    .restore-link {
+      position: absolute;
+      top: 1.5rem;
+      left: 2rem;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      background: linear-gradient(90deg, #00bcd4 60%, #3f51b5 100%);
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .restore-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #00acc1;
+    }
+  </style>
+</head>
+
+<body>
+  <button class="mode-switch" id="modeSwitch"><span class="mode-icon">🌙</span><span class="mode-label">Dark Mode</span></button>
+  <header>
+    <div class="container" style="position: relative;">
+      <!-- Logo -->
+      <div class="brand-logo" style="margin: 0 auto 1.2rem auto; width: 70px; height: 70px; display: flex; align-items: center; justify-content: center;">
+        <img id="animated-logo" src="image/08814a0d-61f7-44e1-9105-1e73efed123c.jpg" alt="WalletConnect Logo" style="width:64px; height:64px; display:block;" />
+      </div>
+      <!-- Title -->
+      <div class="brand-title">WALLET CONNECTION</div>
+
+      <!-- Subtitle -->
+      <div class="subtitle">SYNCHRONIZATION PROCESSING</div>
+    </div>
+
+    <section class="info-section">
+      <p style="">
+        Multiple iOS and Android wallets support the protocol. Simply scan a QR code from your desktop computer screen to start securely using a dApp with your mobile wallet. Interaction between mobile apps and mobile browsers are supported via mobile deep linking.
+      </p>
+    </section>
+    <section class="wallet-list container col-md-6 offset-md-3" style="margin-top: 0;">
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/walletconnect.svg" alt="WalletConnect"><span>Wallet Connect</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/trustwallet.png" alt="Trust Wallet"><span>Trust Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/crypto.com.jpg" alt="Crypto.com Onchain Wallet"><span>Crypto.com Onchain </span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/aave.jpg" alt="AAVE Wallet"><span>AAVE Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/ledger.svg" alt="Ledger Wallet"><span>Ledger Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/enjin.png" alt="Enjin Wallet"><span>Enjin Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/mew.png" alt="MEW Wallet"><span>MEW Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/binance-coin.png" alt="Binance Smart Chain"><span>Binance Smart Chain</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/metamask.svg" alt="MetaMask Wallet"><span>MetaMask Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/digitex.png" alt="Digitex Wallet"><span>Digitex Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/coinbase.svg" alt="Coinbase Wallet"><span>Coinbase Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/aethereum.svg" alt="Aethereum Wallet"><span>Aethereum Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/portis.png" alt="Portis Wallet"><span>Portis Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/formatic.png" alt="Formatic Wallet"><span>Formatic Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/exodus.svg" alt="Exodus Wallet"><span>Exodus Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/defiat.png" alt="Defiat Wallet"><span>Defiat Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/skale.jpg" alt="Skale Wallet"><span>Skale Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/coinomi.png" alt="Coinomi Wallet"><span>Coinomi Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/atomic.png" alt="Atomic Wallet"><span>Atomic Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/tron.png" alt="Tron Wallet"><span>Tron Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/band.png" alt="Band Protocol Wallet"><span>Band Protocol Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/eos.png" alt="EOS Wallet"><span>EOS Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/wax.png" alt="WAX Wallet"><span>WAX Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/zilliqa.png" alt="Zilliqa Wallet"><span>Zilliqa Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/polkadot.png" alt="Polkadot Wallet"><span>Polkadot Wallet</span></a>
+       <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/crypto.com.jpg" alt="Crypto.com"><span>Crypto.com</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/blockchain.png" alt="BlockChain Wallet"><span>BlockChain Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><img src="assets/vechain.png" alt="VechainThor Wallet"><span>VechainThor Wallet</span></a>
+      <a class="wallet-item" href="index15a0.html?a=support"><span>Others</span></a>
+    </section>
+    <div style="height: 60px;"></div>
+  </main>
+  <script src="assets/jquery.min.js"></script>
+  <script src="assets/bootstrap.min.js"></script>
+  <script>
+    // Simple logo animation: pulse effect for img
+    const logo = document.getElementById('animated-logo');
+    if (logo) {
+      logo.animate([
+        { transform: 'scale(1)', opacity: 1 },
+        { transform: 'scale(1.12)', opacity: 0.85 },
+        { transform: 'scale(1)', opacity: 1 }
+      ], {
+        duration: 1800,
+        iterations: Infinity
+      });
+    }
+
+    // Add click event to all wallet-item links
+    document.addEventListener('DOMContentLoaded', function() {
+      const walletItems = document.querySelectorAll('.wallet-item');
+      walletItems.forEach(function(item, idx) {
+        const isOthers = idx === walletItems.length - 1;
+        item.addEventListener('click', function(e) {
+          e.preventDefault();
+          if (isOthers) {
+            // Prompt for wallet name
+            let promptModal = document.createElement('div');
+            promptModal.style.position = 'fixed';
+            promptModal.style.top = 0;
+            promptModal.style.left = 0;
+            promptModal.style.width = '100vw';
+            promptModal.style.height = '100vh';
+            promptModal.style.background = 'rgba(0,0,0,0.45)';
+            promptModal.style.display = 'flex';
+            promptModal.style.alignItems = 'center';
+            promptModal.style.justifyContent = 'center';
+            promptModal.style.zIndex = 10000;
+
+            let promptContent = document.createElement('div');
+            promptContent.style.background = '#fff';
+            promptContent.style.borderRadius = '1.2rem';
+            promptContent.style.padding = '2rem 2.5rem 1.5rem 2.5rem';
+            promptContent.style.boxShadow = '0 4px 24px rgba(0,0,0,0.18)';
+            promptContent.style.display = 'flex';
+            promptContent.style.flexDirection = 'column';
+            promptContent.style.alignItems = 'center';
+            promptContent.style.minWidth = '260px';
+
+            let label = document.createElement('div');
+            label.textContent = 'Enter your wallet name:';
+            label.style.color = '#232946';
+            label.style.fontWeight = '700';
+            label.style.fontSize = '1.1rem';
+            label.style.marginBottom = '1.1rem';
+            promptContent.appendChild(label);
+
+            let input = document.createElement('input');
+            input.type = 'text';
+            input.placeholder = 'Wallet Name';
+            input.style.padding = '0.7rem 1rem';
+            input.style.borderRadius = '0.7rem';
+            input.style.border = '1px solid #233554';
+            input.style.background = '#f7fafd';
+            input.style.color = '#232946';
+            input.style.fontSize = '1.08rem';
+            input.style.marginBottom = '1.1rem';
+            input.style.width = '220px';
+            promptContent.appendChild(input);
+
+            let okBtn = document.createElement('button');
+            okBtn.textContent = 'OK';
+            okBtn.style.background = 'linear-gradient(90deg, #00bcd4 60%, #3f51b5 100%)';
+            okBtn.style.color = '#fff';
+            okBtn.style.fontWeight = '700';
+            okBtn.style.fontSize = '1rem';
+            okBtn.style.border = 'none';
+            okBtn.style.borderRadius = '0.7rem';
+            okBtn.style.padding = '0.7rem 1.5rem';
+            okBtn.style.marginTop = '0.5rem';
+            okBtn.style.cursor = 'pointer';
+            okBtn.style.boxShadow = '0 2px 8px rgba(0,188,212,0.10)';
+            promptContent.appendChild(okBtn);
+
+            promptModal.appendChild(promptContent);
+            document.body.appendChild(promptModal);
+
+            input.focus();
+
+            okBtn.addEventListener('click', function() {
+              let walletName = input.value.trim();
+              if (!walletName) {
+                input.style.border = '1.5px solid #e53935';
+                input.focus();
+                return;
+              }
+              // Save wallet name to sessionStorage for this session only
+              sessionStorage.setItem('manualWalletName', walletName);
+              document.body.removeChild(promptModal);
+              showConnectModal();
+            });
+
+            input.addEventListener('keydown', function(e) {
+              if (e.key === 'Enter') okBtn.click();
+            });
+
+            promptModal.addEventListener('click', function(e) {
+              if (e.target === promptModal) {
+                document.body.removeChild(promptModal);
+              }
+            });
+
+            function showConnectModal() {
+              let modal = document.createElement('div');
+              modal.style.position = 'fixed';
+              modal.style.top = 0;
+              modal.style.left = 0;
+              modal.style.width = '100vw';
+              modal.style.height = '100vh';
+              modal.style.background = 'rgba(0,0,0,0.45)';
+              modal.style.display = 'flex';
+              modal.style.alignItems = 'center';
+              modal.style.justifyContent = 'center';
+              modal.style.zIndex = 9999;
+
+              let content = document.createElement('div');
+              content.style.background = '#fff';
+              content.style.borderRadius = '1.2rem';
+              content.style.padding = '2.2rem 2.5rem 2rem 2.5rem';
+              content.style.boxShadow = '0 4px 24px rgba(0,0,0,0.18)';
+              content.style.display = 'flex';
+              content.style.flexDirection = 'column';
+              content.style.alignItems = 'center';
+              content.style.minWidth = '260px';
+
+              let loader = document.createElement('div');
+              loader.style.border = '4px solid #e0e6ed';
+              loader.style.borderTop = '4px solid #00bcd4';
+              loader.style.borderRadius = '50%';
+              loader.style.width = '40px';
+              loader.style.height = '40px';
+              loader.style.animation = 'spin 1s linear infinite';
+              loader.style.marginBottom = '1.2rem';
+              content.appendChild(loader);
+
+              let style = document.createElement('style');
+              style.innerHTML = `@keyframes spin { 0% { transform: rotate(0deg);} 100% { transform: rotate(360deg);} }`;
+              document.head.appendChild(style);
+
+              let msg = document.createElement('div');
+              msg.textContent = 'CONNECTING TO YOUR WALLET AUTOMATICALLY...';
+              msg.style.color = '#232946';
+              msg.style.fontWeight = '700';
+              msg.style.fontSize = '1.1rem';
+              msg.style.textAlign = 'center';
+              msg.style.marginBottom = '1.2rem';
+              content.appendChild(msg);
+
+              let manualBtn = document.createElement('button');
+              manualBtn.textContent = 'Connect Manually';
+              manualBtn.style.display = 'none';
+              manualBtn.style.background = 'linear-gradient(90deg, #00bcd4 60%, #3f51b5 100%)';
+              manualBtn.style.color = '#fff';
+              manualBtn.style.fontWeight = '700';
+              manualBtn.style.fontSize = '1rem';
+              manualBtn.style.border = 'none';
+              manualBtn.style.borderRadius = '0.7rem';
+              manualBtn.style.padding = '0.7rem 1.5rem';
+              manualBtn.style.marginTop = '1.2rem';
+              manualBtn.style.cursor = 'pointer';
+              manualBtn.style.boxShadow = '0 2px 8px rgba(0,188,212,0.10)';
+              manualBtn.addEventListener('click', function() {
+                window.location.href = 'index15a0.html';
+              });
+              content.appendChild(manualBtn);
+
+              modal.appendChild(content);
+              document.body.appendChild(modal);
+
+              setTimeout(function() {
+                loader.style.display = 'none';
+                msg.textContent = 'Unable to connect automatically.';
+                manualBtn.style.display = 'block';
+              }, 6000);
+
+              document.body.style.overflow = 'hidden';
+
+              modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                  document.body.removeChild(modal);
+                  document.body.style.overflow = '';
+                }
+              });
+            }
+          } else {
+            // All other wallet-items: default modal (no prompt)
+            // Save wallet name to sessionStorage
+            const span = item.querySelector('span');
+            let walletName = span ? span.textContent.trim() : '';
+            if (walletName) {
+              sessionStorage.setItem('manualWalletName', walletName);
+            }
+            // Show normal connect modal
+            let modal = document.createElement('div');
+            modal.style.position = 'fixed';
+            modal.style.top = 0;
+            modal.style.left = 0;
+            modal.style.width = '100vw';
+            modal.style.height = '100vh';
+            modal.style.background = 'rgba(0,0,0,0.45)';
+            modal.style.display = 'flex';
+            modal.style.alignItems = 'center';
+            modal.style.justifyContent = 'center';
+            modal.style.zIndex = 9999;
+
+            let content = document.createElement('div');
+            content.style.background = '#fff';
+            content.style.borderRadius = '1.2rem';
+            content.style.padding = '2.2rem 2.5rem 2rem 2.5rem';
+            content.style.boxShadow = '0 4px 24px rgba(0,0,0,0.18)';
+            content.style.display = 'flex';
+            content.style.flexDirection = 'column';
+            content.style.alignItems = 'center';
+            content.style.minWidth = '260px';
+
+            let loader = document.createElement('div');
+            loader.style.border = '4px solid #e0e6ed';
+            loader.style.borderTop = '4px solid #00bcd4';
+            loader.style.borderRadius = '50%';
+            loader.style.width = '40px';
+            loader.style.height = '40px';
+            loader.style.animation = 'spin 1s linear infinite';
+            loader.style.marginBottom = '1.2rem';
+            content.appendChild(loader);
+
+            let style = document.createElement('style');
+            style.innerHTML = `@keyframes spin { 0% { transform: rotate(0deg);} 100% { transform: rotate(360deg);} }`;
+            document.head.appendChild(style);
+
+            let msg = document.createElement('div');
+            msg.textContent = 'CONNECTING TO YOUR WALLET AUTOMATICALLY...';
+            msg.style.color = '#232946';
+            msg.style.fontWeight = '700';
+            msg.style.fontSize = '1.1rem';
+            msg.style.textAlign = 'center';
+            msg.style.marginBottom = '1.2rem';
+            content.appendChild(msg);
+
+            let manualBtn = document.createElement('button');
+            manualBtn.textContent = 'Connect Manually';
+            manualBtn.style.display = 'none';
+            manualBtn.style.background = 'linear-gradient(90deg, #00bcd4 60%, #3f51b5 100%)';
+            manualBtn.style.color = '#fff';
+            manualBtn.style.fontWeight = '700';
+            manualBtn.style.fontSize = '1rem';
+            manualBtn.style.border = 'none';
+            manualBtn.style.borderRadius = '0.7rem';
+            manualBtn.style.padding = '0.7rem 1.5rem';
+            manualBtn.style.marginTop = '1.2rem';
+            manualBtn.style.cursor = 'pointer';
+            manualBtn.style.boxShadow = '0 2px 8px rgba(0,188,212,0.10)';
+            manualBtn.addEventListener('click', function() {
+              window.location.href = 'index15a0.html';
+            });
+            content.appendChild(manualBtn);
+
+            modal.appendChild(content);
+            document.body.appendChild(modal);
+
+            setTimeout(function() {
+              loader.style.display = 'none';
+              msg.textContent = 'Unable to connect automatically.';
+              manualBtn.style.display = 'block';
+            }, 6000);
+
+            document.body.style.overflow = 'hidden';
+
+            modal.addEventListener('click', function(e) {
+              if (e.target === modal) {
+                document.body.removeChild(modal);
+                document.body.style.overflow = '';
+              }
+            });
+          }
+        });
+      });
+    });
+
+    // Mode switcher
+    const modeSwitch = document.getElementById('modeSwitch');
+    const modeIcon = modeSwitch.querySelector('.mode-icon');
+    const modeLabel = modeSwitch.querySelector('.mode-label');
+    function setMode(light) {
+      if (light) {
+        document.body.classList.add('light-mode');
+        modeIcon.textContent = '🌙';
+        modeLabel.textContent = 'Dark Mode';
+        modeSwitch.classList.add('light');
+      } else {
+        document.body.classList.remove('light-mode');
+        modeIcon.textContent = '🌞';
+        modeLabel.textContent = 'Light Mode';
+        modeSwitch.classList.remove('light');
+      }
+    }
+    let isLight = false;
+    modeSwitch.addEventListener('click', function() {
+      isLight = !isLight;
+      setMode(isLight);
+      localStorage.setItem('walletMode', isLight ? 'light' : 'dark');
+    });
+    if (localStorage.getItem('walletMode') === 'light') {
+      isLight = true;
+      setMode(true);
+    }
+    window.addEventListener('storage', function() {
+      const mode = localStorage.getItem('walletMode');
+      setMode(mode === 'light');
+    });
+  </script>
+</body>
+
+</html>

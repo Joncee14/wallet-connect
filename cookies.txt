@@ -1,0 +1,5 @@
+# HTTrack Website Copier Cookie File
+# This file format is compatible with Netscape cookies
+appssafepaldappschains.capitalearners.us	TRUE	/	FALSE	1999999999	CameFrom	deleted
+appssafepaldappschains.capitalearners.us	TRUE	/	FALSE	1999999999	PHPSESSID	f71c763a7be25dc1a54642d8313874a2
+
